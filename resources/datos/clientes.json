@@ -1,0 +1,56 @@
+[
+    {
+        "documento": "45123456",
+        "nombre": "María Fernández Salazar",
+        "telefono": "999 425 613",
+        "correo": "maria.fernandez@example.test"
+    },
+    {
+        "documento": "70876543",
+        "nombre": "Carlos Ramírez Torres",
+        "telefono": "988 701 244",
+        "correo": "carlos.ramirez@example.test"
+    },
+    {
+        "documento": "43658721",
+        "nombre": "Patricia López Flores",
+        "telefono": "977 118 603",
+        "correo": "patricia.lopez@example.test"
+    },
+    {
+        "documento": "48219635",
+        "nombre": "Javier Martínez Rojas",
+        "telefono": "966 302 581",
+        "correo": "javier.martinez@example.test"
+    },
+    {
+        "codigo": "CLI-00005",
+        "clase_persona": "Jurídica",
+        "tipo_persona": "Prospecto",
+        "tipo_documento": "RUC",
+        "documento": "73267603",
+        "estado_contribuyente": "activo",
+        "condicion": "",
+        "razon_social": "ewewewe",
+        "apellido_paterno": "ewewew",
+        "apellido_materno": "PQ'",
+        "nombres": "Cinapri",
+        "estado_civil": "SOLTERO(A)",
+        "numero_hijos": 0,
+        "nacionalidad": "PERUANA",
+        "departamento": "",
+        "provincia": "",
+        "distrito": "",
+        "direccion": "",
+        "referencia": "",
+        "telefono": "",
+        "celular": "",
+        "fecha_nacimiento": "11998-02-01",
+        "rpm_rpc": "",
+        "correo": "",
+        "ocupacion": "",
+        "trabajador": "",
+        "ingreso_bruto": "",
+        "nombre": "ewewewe"
+    }
+]

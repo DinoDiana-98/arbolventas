@@ -1,0 +1,7 @@
+[
+    { "documento": "99999999", "nombre": "Administrador General" },
+    { "documento": "12345678", "nombre": "María Fernández" },
+    { "documento": "87654321", "nombre": "Carlos Ramírez" },
+    { "documento": "55555555", "nombre": "Javier Martínez" },
+    { "documento": "44444444", "nombre": "Patricia López" }
+]

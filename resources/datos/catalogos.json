@@ -1,0 +1,17 @@
+{
+  "proyectos": {
+    "altavista": "Alturas del Sol",
+    "bosques": "Residencial Altavista",
+    "alturas": "Residencial Bosques",
+    "pacifico": "Residencial Mediterraneo",
+    "mediterraneo": "Residencial Pacifico"
+  },
+  "zonas": {
+    "norte": "Zona Norte",
+    "sur": "Zona Sur",
+    "oriente": "Zona Oriente",
+    "poniente": "Zona Poniente"
+  },
+  "bloques": ["A", "B", "C", "D"],
+  "niveles": ["1", "2"]
+}
