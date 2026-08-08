@@ -92,8 +92,6 @@ final class NuevaVenta extends Page
 
     public string $medioPago = 'Efectivo';
 
-    public string $medioCompra = 'Lead';
-
     public float $descuento = 0;
 
     public string $moneda = 'USD';
@@ -764,7 +762,6 @@ final class NuevaVenta extends Page
                 'telefono' => $this->telefono,
                 'tipo_pago' => $this->tipoPago,
                 'medio_pago' => $this->medioPago,
-                'medio_compra' => $this->medioCompra,
                 'monto_inicial' => $this->montoInicial,
                 'numero_cuotas' => $this->tipoPago === 'contado' ? 0 : $this->numeroCuotas,
                 'tasa_anual' => $this->tipoPago === 'contado' ? 0 : $this->tasaAnual,
@@ -813,7 +810,6 @@ final class NuevaVenta extends Page
     private function forzarPagoContado(): void
     {
         $this->tipoPago = 'contado';
-        $this->medioPago = 'Total acumulado';
         $this->montoInicial = $this->importeVenta;
         $this->numeroCuotas = 0;
         $this->tasaAnual = 0;
@@ -840,10 +836,9 @@ final class NuevaVenta extends Page
         $this->situacion = (string) ($venta['situacion'] ?? $this->situacion);
         $this->glosa = (string) ($venta['glosa'] ?? '');
         $this->fechaVenta = (string) ($venta['fecha_venta'] ?? $this->fechaVenta);
-        $this->tipoContrato = 'Contrato';
+        $this->tipoContrato = (string) ($venta['tipo_contrato'] ?? $this->tipoContrato);
         $this->tipoPago = (string) ($venta['tipo_pago'] ?? $this->tipoPago);
         $this->medioPago = (string) ($venta['medio_pago'] ?? $this->medioPago);
-        $this->medioCompra = (string) ($venta['medio_compra'] ?? $this->medioCompra);
         $this->descuento = (float) ($venta['descuento'] ?? 0);
         $this->montoInicial = (float) ($venta['monto_inicial'] ?? 0);
         $this->numeroCuotas = $this->tipoPago === 'financiado' ? (int) ($venta['numero_cuotas'] ?? 0) : 0;
@@ -1115,12 +1110,11 @@ final class NuevaVenta extends Page
             'telefono' => ['nullable', 'string', 'min:6', 'max:30'],
             'vendedorDocumento' => ['required', 'string', 'min:8', 'max:30'],
             'vendedor' => ['required', 'string', 'min:3', 'max:255'],
-            'situacion' => ['required', 'in:Único propietario,Copropiedad,Persona jurídica'],
+            'situacion' => ['required', 'in:Único propietario,Çonviviente,Conyuge,Copropietario,'],
             'glosa' => ['nullable', 'string', 'max:1000'],
             'fechaVenta' => ['required', 'date'],
-            'tipoContrato' => ['required', 'in:Contrato'],
-            'medioPago' => ['required', 'in:Efectivo,Transferencia,Cheque,Total acumulado'],
-            'medioCompra' => ['required', 'in:Lead,Facebook,Instagram,Referido,Otro'],
+            'tipoContrato' => ['required', 'in:Contrato,Separado,Reserva'],
+            'medioPago' => ['required', 'in:Efectivo,Transferencia,Cheque'],
             'descuento' => ['required', 'numeric', 'min:0', 'max:100'],
             'moneda' => ['required', 'in:USD,PEN'],
             'tipoCambio' => ['required', 'numeric', 'min:0'],
