@@ -41,6 +41,10 @@ class Admin1PanelProvider extends PanelProvider
                 fn (): string => Blade::render('@vite("resources/css/app.css")'),
             )
             ->renderHook(
+                PanelsRenderHook::BODY_START,
+                fn (): string => Blade::render('<x-interfaz.indicador-de-carga global mensaje="Cargando pantalla…" />'),
+            )
+            ->renderHook(
                 PanelsRenderHook::TOPBAR_END,
                 fn (): string => Blade::render('
                     <div class="flex items-center gap-1 px-2 text-xs font-semibold text-gray-600 dark:text-gray-300">

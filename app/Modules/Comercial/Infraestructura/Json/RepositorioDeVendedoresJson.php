@@ -4,6 +4,7 @@ namespace App\Modules\Comercial\Infraestructura\Json;
 
 use App\Modules\Comercial\Dominio\RepositorioDeVendedores;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use JsonException;
 use RuntimeException;
 
@@ -23,12 +24,12 @@ final class RepositorioDeVendedoresJson implements RepositorioDeVendedores
 
     public function buscar(string $criterio): array
     {
-        $criterio = mb_strtolower(trim($criterio));
+        $criterio = $this->normalizar($criterio);
 
-        return array_values(array_filter($this->listar(), static function (array $vendedor) use ($criterio): bool {
+        return array_values(array_filter($this->listar(), function (array $vendedor) use ($criterio): bool {
             return $criterio === ''
-                || str_contains(mb_strtolower($vendedor['documento']), $criterio)
-                || str_contains(mb_strtolower($vendedor['nombre']), $criterio);
+                || str_contains($this->normalizar((string) $vendedor['documento']), $criterio)
+                || str_contains($this->normalizar((string) $vendedor['nombre']), $criterio);
         }));
     }
 
@@ -41,5 +42,10 @@ final class RepositorioDeVendedoresJson implements RepositorioDeVendedores
         }
 
         return null;
+    }
+
+    private function normalizar(string $valor): string
+    {
+        return Str::ascii(mb_strtolower(trim($valor)));
     }
 }

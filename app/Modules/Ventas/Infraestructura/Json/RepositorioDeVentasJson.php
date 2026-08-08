@@ -20,6 +20,7 @@ final class RepositorioDeVentasJson implements RepositorioDeVentas
     {
         $ventas = $this->leerVentas();
 
+        // El código de venta es la clave de persistencia: si existe, se actualiza en lugar de duplicarse.
         foreach ($ventas as $indice => $existente) {
             if ($existente['codigo'] === $venta['codigo']) {
                 $ventas[$indice] = $venta;
@@ -44,10 +45,10 @@ final class RepositorioDeVentasJson implements RepositorioDeVentas
         return null;
     }
 
-    public function obtenerPorLote(string $loteId): ?array
+    public function obtenerPorDistribucion(string $distribucionId): ?array
     {
         foreach ($this->leerVentas() as $venta) {
-            if ($venta['lote_id'] === $loteId) {
+            if ($venta['distribucion_id'] === $distribucionId) {
                 return $venta;
             }
         }
@@ -72,6 +73,7 @@ final class RepositorioDeVentasJson implements RepositorioDeVentas
     /** @param list<array<string, mixed>> $ventas */
     private function escribirVentas(array $ventas): void
     {
+        // Los datos se reescriben completos para conservar un JSON legible y consistente.
         File::ensureDirectoryExists(dirname($this->rutaVentas));
 
         if (File::put($this->rutaVentas, json_encode($ventas, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), true) === false) {

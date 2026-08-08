@@ -20,13 +20,13 @@
     <div class="arbol-ventas-app">
         <header class="arbol-encabezado">
             <div class="arbol-titulo">
-                <p>ÁRBOL DE VENTAS</p>
-                <h1>Árbol de Ventas</h1>
+
+                <h1>ÁRBOL DE VENTAS</h1>
             </div>
 
-            <div class="arbol-buscador">
+            <div class="arbol-buscador arbol-buscador-encabezado">
                 <x-filament::icon :icon="\Filament\Support\Icons\Heroicon::OutlinedMagnifyingGlass" />
-                <input wire:model.live.debounce.400ms="busqueda" type="search" @disabled(!$this->filtrosCompletos) placeholder="{{ $this->filtrosCompletos ? 'Buscar por código o cliente...' : 'Completa los filtros para buscar...' }}" />
+                <input wire:model.live.debounce.400ms="busqueda" class="arbol-busqueda-global" type="search" placeholder="Código (AS, N, B1, 04), DNI o cliente..." />
             </div>
 
         </header>
@@ -74,14 +74,15 @@
                     </div>
 
                     <div class="arbol-filtros-pie">
-                        <x-lotes.leyenda />
-                        <button type="button" wire:click="$refresh" class="arbol-refrescar" aria-label="Actualizar lotes">
+                        <x-distribuciones.leyenda />
+                        <button type="button" wire:click="$refresh" class="arbol-refrescar" aria-label="Actualizar distribuciones">
                             <x-filament::icon :icon="\Filament\Support\Icons\Heroicon::OutlinedArrowPath" />
                         </button>
                     </div>
                 </div>
 
-                <div class="arbol-migas">
+                <div class="arbol-contexto">
+                    <div class="arbol-migas">
                     @if($this->filtrosCompletos)
                         <span>{{ $this->nombreProyecto }}</span>
                         <b>›</b>
@@ -91,8 +92,14 @@
                         <b>›</b>
                         <strong>Nivel {{ $nivel }}</strong>
                     @else
-                        <span>Selecciona proyecto, zona, bloque y nivel para consultar lotes.</span>
+                        <span>Selecciona proyecto, zona, bloque y nivel para consultar distribuciones.</span>
                     @endif
+                    </div>
+
+                    <div class="arbol-buscador">
+                        <x-filament::icon :icon="\Filament\Support\Icons\Heroicon::OutlinedMagnifyingGlass" />
+                        <input wire:model.live.debounce.400ms="busqueda" class="arbol-busqueda-global" type="search" placeholder="Código (AS, N, B1, 04), DNI o cliente..." />
+                    </div>
                 </div>
 
                 <section class="arbol-tablero">
@@ -111,31 +118,31 @@
                         </div>
                     </div>
 
-                    <div class="arbol-lotes-contenedor {{ $modoVista === 'lista' ? 'modo-lista' : '' }}" wire:loading.class="arbol-lotes-cargando">
-                        @if(!$this->filtrosCompletos)
-                            <div class="arbol-vacio">Completa el nivel para realizar la consulta de lotes.</div>
+                    <div class="arbol-distribuciones-contenedor {{ $modoVista === 'lista' ? 'modo-lista' : '' }}" wire:loading.class="arbol-distribuciones-cargando">
+                        @if(!$this->filtrosCompletos && blank($busqueda))
+                            <div class="arbol-vacio">Completa el nivel para realizar la consulta de distribuciones.</div>
                         @else
-                            @forelse($this->lotes as $lote)
-                                <x-lotes.tarjeta
-                                    :lote="$lote"
+                            @forelse($this->distribuciones as $distribucion)
+                                <x-distribuciones.tarjeta
+                                    :distribucion="$distribucion"
                                     :modo="$modoVista"
-                                    :seleccionado="$loteSeleccionadoId === $lote['id']"
+                                    :seleccionado="$distribucionSeleccionadoId === $distribucion['id']"
                                 />
                             @empty
-                                <div class="arbol-vacio">No se encontraron lotes con los filtros actuales.</div>
+                                <div class="arbol-vacio">No se encontraron distribuciones relacionadas con la búsqueda.</div>
                             @endforelse
                         @endif
                     </div>
                 </section>
             </section>
 
-            <x-lotes.panel-detalle
-                :lote="$this->loteSeleccionado"
+            <x-distribuciones.panel-detalle
+                :distribucion="$this->distribucionSeleccionado"
                 :modo-edicion="$modoEdicion"
-                :formulario="$formularioLote"
+                :formulario="$formularioDistribucion"
             />
         </main>
     </div>
 
-    <x-interfaz.indicador-de-carga mensaje="Consultando disponibilidad de lotes…" />
+    <x-interfaz.indicador-de-carga mensaje="Consultando disponibilidad de distribuciones…" />
 </x-filament-panels::page>

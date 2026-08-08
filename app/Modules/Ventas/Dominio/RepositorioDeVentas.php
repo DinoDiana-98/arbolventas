@@ -11,5 +11,5 @@ interface RepositorioDeVentas
     public function obtenerPorCodigo(string $codigo): ?array;
 
     /** @return array<string, mixed>|null */
-    public function obtenerPorLote(string $loteId): ?array;
+    public function obtenerPorDistribucion(string $distribucionId): ?array;
 }

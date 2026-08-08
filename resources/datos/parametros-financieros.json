@@ -1,0 +1,44 @@
+{
+    "por_defecto":  {
+                        "tea":  8.5,
+                        "tipo_interes":  "TEA",
+                        "gastos_administrativos":  0,
+                        "meses_de_gracia":  0,
+                        "maximo_cuotas":  360
+                    },
+    "altavista":  {
+                      "tea":  8.5,
+                      "tipo_interes":  "TEA",
+                      "gastos_administrativos":  0,
+                      "meses_de_gracia":  0,
+                      "maximo_cuotas":  360
+                  },
+    "bosques":  {
+                    "tea":  8.5,
+                    "tipo_interes":  "TEA",
+                    "gastos_administrativos":  0,
+                    "meses_de_gracia":  0,
+                    "maximo_cuotas":  360
+                },
+    "alturas":  {
+                    "tea":  8.5,
+                    "tipo_interes":  "TEA",
+                    "gastos_administrativos":  0,
+                    "meses_de_gracia":  0,
+                    "maximo_cuotas":  360
+                },
+    "pacifico":  {
+                     "tea":  8.5,
+                     "tipo_interes":  "TEA",
+                     "gastos_administrativos":  0,
+                     "meses_de_gracia":  0,
+                     "maximo_cuotas":  360
+                 },
+    "mediterraneo":  {
+                         "tea":  8.5,
+                         "tipo_interes":  "TEA",
+                         "gastos_administrativos":  0,
+                         "meses_de_gracia":  0,
+                         "maximo_cuotas":  360
+                     }
+}

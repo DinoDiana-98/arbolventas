@@ -1,0 +1,22 @@
+{
+    "por_defecto": {
+        "empresa": "INMOSOFT - DATOS DE DEMOSTRACIÓN",
+        "ruc": "",
+        "nombre_proyecto": "Proyecto de demostración"
+    },
+    "altavista": {
+        "nombre_proyecto": "Alturas del Sol"
+    },
+    "bosques": {
+        "nombre_proyecto": "Residencial Altavista"
+    },
+    "alturas": {
+        "nombre_proyecto": "Residencial Bosques"
+    },
+    "pacifico": {
+        "nombre_proyecto": "Residencial Mediterráneo"
+    },
+    "mediterraneo": {
+        "nombre_proyecto": "Residencial Pacífico"
+    }
+}
